@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Payment Bomz</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .overlay {
+      background: rgba(0,0,0,0.6);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #444;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+    }
+    .btn-pay {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-pay:hover {
+      background: #218838;
+    }
+    .wallet-info {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .wallet-info p {
+      margin: 8px 0;
+    }
+    .copy-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    .copy-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h2>💳 Payment Bomz</h2>
+      <form>
+        <div class="form-group">
+          <label for="nama">Nama Pembayar</label>
+          <input type="text" id="nama" name="nama" value="Bomz" readonly>
+        </div>
+        <div class="form-group">
+          <label for="nominal">Jumlah Pembayaran (Rp)</label>
+          <input type="number" id="nominal" name="nominal" placeholder="Masukkan jumlah" required>
+        </div>
+        <div class="form-group">
+          <label for="metode">Pilih Metode Pembayaran</label>
+          <select id="metode" name="metode">
+            <option value="dana">Dana</option>
+            <option value="gopay">Gopay</option>
+          </select>
+        </div>
+        <button type="button" class="btn-pay" onclick="showWallet()">Lanjutkan</button>
+      </form>
+
+      <div class="wallet-info" id="wallet-info" style="display:none;">
+        <h3>Transfer ke E-Wallet:</h3>
+        <p id="wallet-detail"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showWallet() {
+      let metode = document.getElementById("metode").value;
+      let detail = "";
+      if(metode === "dana") {
+        detail = '📱 Dana: <b>083819237425</b> (a.n <i>To Tzy</i>) <button class="copy-btn" onclick="copyText(`083819237425`)">Copy</button>';
+      } else if(metode === "gopay") {
+        detail = '📱 Gopay: <b>082188289728</b> (a.n <i>Bocil.Beban</i>) <button class="copy-btn" onclick="copyText(`082188289728`)">Copy</button>';
+      }
+      document.getElementById("wallet-detail").innerHTML = detail;
+      document.getElementById("wallet-info").style.display = "block";
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Nomor " + text + " berhasil disalin!");
+      });
+    }
+  </script>
+</body>
+</html>
+  
